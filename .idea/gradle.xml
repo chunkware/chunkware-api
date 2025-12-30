@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="gradleJvm" value="#JAVA_HOME" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/cw-bootstrap" />
+            <option value="$PROJECT_DIR$/cw-commands" />
+            <option value="$PROJECT_DIR$/cw-config" />
+            <option value="$PROJECT_DIR$/cw-core" />
+            <option value="$PROJECT_DIR$/cw-gui" />
+            <option value="$PROJECT_DIR$/cw-hub" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

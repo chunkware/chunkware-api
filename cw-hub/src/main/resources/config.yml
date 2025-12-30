@@ -1,0 +1,199 @@
+
+# ==========================================
+# ChunkWare Hub - Konfiguracja (nowy schemat)
+# ==========================================
+#
+# Uprawnienia (permissions):
+#   cw.hub.use   - pozwala na /cwhub menu <nazwa>, /cwhub changelog (zalecane dla zwykłych graczy)
+#   cw.hub.admin - pozwala na /cwhub reload, setspawn, spawn, setauth, auth, inv, help (zalecane dla administracji)
+#   cw.hub.bypass - omija blokady hubowe (np. stawianie bloków, drop, itp.; tylko dla staff/admin)
+#
+# Przykład (LuckPerms):
+#   lp group default permission set cw.hub.use true
+#   lp group staff permission set cw.hub.admin true
+#   lp group staff permission set cw.hub.bypass true
+#
+
+# Lokalizacje
+locations:
+  # Spawn - główna lokalizacja dla zalogowanych graczy
+  spawn:
+    world: world
+    x: -0.5
+    y: 50.0
+    z: -0.5
+    yaw: 90.0
+    pitch: 0.0
+  # Auth - lokalizacja dla niezalogowanych graczy (AuthMe)
+  auth:
+    world: auth
+    x: 8.5
+    y: 100.0
+    z: 8.5
+    yaw: 0.0
+    pitch: 90.0
+
+# Wiadomości (używane przez HubConfig.get(...))
+messages:
+  prefix: "&9&lᴄᴡʜᴜʙ &r"
+  spawn-set: "{prefix}&aᴜꜱᴛᴀᴡɪᴏɴᴏ ꜱᴘᴀᴡɴ ɴᴀ ᴀᴋᴛᴜᴀʟɴᴇᴊ ᴘᴏᴢʏᴄᴊɪ."
+  spawn-none: "{prefix}&cʙʀᴀᴋ ᴜꜱᴛᴀᴡɪᴏɴᴇɢᴏ ꜱᴘᴀᴡɴᴜ! ᴜżʏᴊ &4/ᴄᴡʜᴜʙ ꜱᴇᴛꜱᴘᴀᴡɴ"
+  auth-set: "{prefix}&aᴜꜱᴛᴀᴡɪᴏɴᴏ ᴀᴜᴛʜ ɴᴀ ᴀᴋᴛᴜᴀʟɴᴇᴊ ᴘᴏᴢʏᴄᴊɪ."
+  auth-none: "{prefix}&cʙʀᴀᴋ ᴜꜱᴛᴀᴡɪᴏɴᴇɢᴏ ᴀᴜᴛʜ! ᴜżʏᴊ &e/ᴄᴡʜᴜʙ ꜱᴇᴛᴀᴜᴛʜ"
+  reload: "{prefix}&aᴘʀᴢᴇłᴀᴅᴏᴡᴀɴᴏ ᴋᴏɴꜰɪɢᴜʀᴀᴄᴊę ɪ ᴄʜᴀɴɢᴇʟᴏɢ."
+  inventory-restored: "{prefix}&aɪɴᴠᴇɴᴛᴏʀʏ ᴘʀᴢʏᴡʀóᴄᴏɴᴇ ᴅʟᴀ ɢʀᴀᴄᴢᴀ &e{player}"
+  visibility-on: "&aɢʀᴀᴄᴢᴇ ꜱą ᴛᴇʀᴀᴢ &aᴡɪᴅᴏᴄᴢɴɪ&7."
+  visibility-off: "&cɢʀᴀᴄᴢᴇ ꜱą ᴛᴇʀᴀᴢ &cᴜᴋʀʏᴄɪ&7."
+  book-force-read: "&cᴢᴀᴘᴏᴢɴᴀᴊ ꜱɪę ᴢᴇ ᴢᴍɪᴀɴᴀᴍɪ!"
+  book-title: "&6&lʟɪꜱᴛᴀ ᴢᴍɪᴀɴ\n&7ɴᴀᴊɴᴏᴡꜱᴢᴇ ᴀᴋᴛᴜᴀʟɪᴢᴀᴄᴊᴇ\n\n"
+  cooldown: "&cᴘᴏᴄᴢᴇᴋᴀᴊ ᴊᴇꜱᴢᴄᴢᴇ {time}ꜱ ᴘʀᴢᴇᴅ ɴᴀꜱᴛęᴘɴʏᴍ ᴜżʏᴄɪᴇᴍ"
+
+# Hotbar - konfiguracja itemów w inventory gracza
+# Każdy item może zawierać:
+# - slot: pozycja w hotbarze (0-8)
+# - material: material przedmiotu
+# - name: nazwa wyświetlana
+# - lore: opis (lista)
+# - skull-texture: tekstura dla player-head (opcjonalne)
+# - cooldown: cooldown w sekundach (opcjonalne, domyślnie 0)
+# - actions: akcje dla kliknięć
+#   - any_click: wykonane dla każdego kliknięcia
+#   - right_click: wykonane dla prawego kliknięcia
+#   - left_click: wykonane dla lewego kliknięcia
+#
+# Wbudowane akcje (zaczynające się od _):
+#   _toggle_players_visibility - toggle widoczność wszystkich graczy
+#   _toggle_players_visibility_on - pokaż graczy
+#   _toggle_players_visibility_off - ukryj graczy
+#   _open_gui:guiName - otwórz GUI o danej nazwie
+#
+hotbar:
+  visibility-on:
+    slot: 2
+    material: LIME_DYE
+    name: "&a&lᴡɪᴅᴏᴄᴢɴᴏść ɢʀᴀᴄᴢʏ"
+    lore:
+      - "&7ᴋʟɪᴋɴɪᴊ ᴀʙʏ ᴜᴋʀʏć ɢʀᴀᴄᴢʏ"
+      - ""
+      - "&a▶ ᴡłąᴄᴢᴏɴᴇ"
+    cooldown: 3.0
+    actions:
+      any_click:
+        - "_toggle_players_visibility"
+
+  visibility-off:
+    slot: 2
+    material: GRAY_DYE
+    name: "&c&lWidoczność graczy"
+    lore:
+      - "&7Kliknij aby pokazać graczy"
+      - ""
+      - "&c▶ Wyłączone"
+    cooldown: 3.0
+    actions:
+      any_click:
+        - "_toggle_players_visibility"
+
+  selector:
+    slot: 4
+    material: RECOVERY_COMPASS
+    name: "&e&lᴡʏʙóʀ ᴛʀʏʙᴜ"
+    lore:
+      - "&7ᴋʟɪᴋɴɪᴊ ᴀʙʏ ᴡʏʙʀᴀć ꜱᴇʀᴡᴇʀ"
+      - ""
+      - "&eᴏᴛᴡóʀᴢ ᴍᴇɴᴜ ꜱᴇʀᴡᴇʀóᴡ"
+    cooldown: 2.0
+    actions:
+      any_click:
+        - "_open_gui:selector"
+
+  radio:
+    slot: 6
+    material: JUKEBOX
+    name: "&d&lʀᴀᴅɪᴏ"
+    lore:
+      - "&7ᴋʟɪᴋɴɪᴊ ᴀʙʏ ᴏᴛᴡᴏʀᴢʏć ʀᴀᴅɪᴏ"
+      - ""
+      - "&5ᴏᴛᴡóʀᴢ ʀᴀᴅɪᴏ"
+    cooldown: 3.0
+    actions:
+      any_click:
+        - "radio"
+
+  # book:
+  #   slot: 7
+  #   material: WRITTEN_BOOK
+  #   name: "&6&lChangelog"
+  #   lore:
+  #     - "&7Najnowsze zmiany na serwerze"
+  #     - ""
+  #     - "&eKliknij aby otworzyć"
+  #   actions:
+  #     any_click:
+  #       - "cwhub menu changelog"
+        
+  # help:
+  #   slot: 8
+  #   material: PLAYER_HEAD
+  #   skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGFkZTE5OWQ1YjNhOGI4YzZmZTJlZWI2MjhhZjM4ZGFhZGEzMDVmN2M5MGQxYmQxMjI0Y2YxZjA3MWZjYmU4YiJ9fX0="
+  #   name: "&9&lPomoc"
+  #   lore:
+  #     - "&7Informacje o serwerze"
+  #     - "&7i dostępnych komendach"
+  #     - ""
+  #     - "&eKliknij aby otworzyć"
+  #   actions:
+  #     any_click:
+  #       - "cwhub menu help"
+
+# Nowy: dynamiczne GUI (dowolna liczba GUI pod `guis.<name>`)
+# Każde GUI ma: title, rows, items -> <key>: slot/material/name/lore/skull-texture/actions
+guis:
+  selector:
+    title: "&8ᴡʏʙɪᴇʀᴢ ᴛʀʏʙ ɢʀʏ"
+    rows: 3
+    items:
+      oneblock:
+        slot: 13
+        material: PLAYER_HEAD
+        skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzJlYzI2MmI1YzA4OTc0NjQwMGM1N2M2YjBiNGMzMzg1NTk5YjdiYjZkNGE5OGFiNGYwMWYyNmNiNmQ0Y2MzMyJ9fX0="
+        name: "&a&lᴏɴᴇʙʟᴏᴄᴋ"
+        lore:
+          - "&7ᴛʀʏʙ ꜱᴜʀᴠɪᴠᴀʟ ɴᴀ ᴊᴇᴅɴʏᴍ ʙʟᴏᴋᴜ"
+          - ""
+          - "&eᴅᴏłąᴄᴢ"
+        actions:
+          any_click:
+            - "queue oneblock"
+  # help:
+  #   title: "&9Menu pomocy"
+  #   rows: 3
+  #   items:
+  #     info:
+  #       slot: 13
+  #       material: BOOK
+  #       name: "&9&lInformacje"
+  #       lore:
+  #         - ""
+  #         - "&7Discord: &fdiscord.example"
+  #         - "&7Strona: &fexample.pl"
+  #       actions:
+  #         any_click:
+  #           - "say Otworzono informacje"
+
+# Changelog - lista zmian wyświetlana graczom
+changelog:
+  # unikalna wersja changelogu - zmień by wymusić ponowne pokazanie
+  version: 2025oneblock
+  # Preferowana komenda do wywołania changelogu (usunięto - zawsze używane jest /cwhub changelog)
+  # Wpisy (używane gdy book fallback jest włączony)
+  entries:
+    '2025-12-12': |
+      &6&lᴡɪᴛᴀᴊ ɴᴀ ꜱᴇᴍɪᴍᴄ.ᴘʟ!
+
+      &7ᴡʏꜱᴛᴀʀᴛᴏᴡᴀʟɪśᴍʏ ᴢ ɴᴏᴡą ᴇᴅʏᴄᴊą,
+      ᴡ ᴛᴇ śᴡɪęᴛᴀ ꜱᴘᴏᴛᴋᴀᴍʏ ꜱɪę ɴᴀ ᴛʀʏʙɪᴇ ᴏɴᴇʙʟᴏᴄᴋ!.
+
+      &a+ ᴅᴏᴅᴀɴᴏ ɴᴏᴡʏ ᴛʀʏʙ ᴏɴᴇʙʟᴏᴄᴋ
+
+# Koniec pliku
